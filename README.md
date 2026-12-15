@@ -2,7 +2,7 @@
 
 A small Unity 6 dungeon generator with locks, keys and an exit, plus an **inventory-aware solver** that proves the exit is reachable and that every lock really gates progress. It also detects two deliberate defects: a **key trapped behind its own lock** and a **bypassable lock**.
 
-> Add a GIF of "Reveal route" here: `docs/images/route.gif`
+<img width="2462" height="1094" alt="DungeonSolver-ezgif com-optimize" src="https://github.com/user-attachments/assets/4b587475-4c4a-488b-93c0-0997082f8a55" />
 
 ## Grader's guide
 
