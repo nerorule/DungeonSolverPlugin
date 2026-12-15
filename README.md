@@ -4,16 +4,6 @@ A small Unity 6 dungeon generator with locks, keys and an exit, plus an **invent
 
 <img width="2462" height="1094" alt="DungeonSolver-ezgif com-optimize" src="https://github.com/user-attachments/assets/4b587475-4c4a-488b-93c0-0997082f8a55" />
 
-## Grader's guide
-
-| Rubric item | Where to look | How to verify |
-|---|---|---|
-| **Generation rules (40)** | [`docs/generation-rules.md`](docs/generation-rules.md), [`DungeonGenerator.cs`](Assets/Scripts/Gen/DungeonGenerator.cs) | Seven numbered rules, each mapped to code and a test. Run `GeneratorTests`. |
-| **Inventory-aware solver (35)** | [`docs/solver-design.md`](docs/solver-design.md), [`Solver.cs`](Assets/Scripts/Core/Solver.cs) | State is `(room, keyMask)`. `RevisitCase_*` tests show a room-only BFS fails where this solver succeeds. |
-| **Evidence that checks catch both defects (25)** | [`docs/defect-detection.md`](docs/defect-detection.md), [`Traces/`](Traces) | Two hand-built broken maps with traces, plus a 1000-seed mutation sweep in [`Traces/results.md`](Traces/results.md). |
-| **Reproducible seeds** | [`Traces/seeds/`](Traces/seeds) | Same seed gives the same map hash (1000/1000). |
-| **Solution traces** | [`Traces/seeds/`](Traces/seeds), [`Traces/defects/`](Traces/defects) | Numbered step list per map. |
-
 ## Quick start
 1. Install **Unity 6** (any 6.x editor). Open this folder as a project.
 2. Run tests: **Window > General > Test Runner > EditMode > Run All** (23 tests).
@@ -31,6 +21,9 @@ A small Unity 6 dungeon generator with locks, keys and an exit, plus an **invent
 | Valid | yes | yes | no | nothing |
 | Key trapped behind its own lock | no | no (yes if lock forced open) | n/a | `TRAPPED_KEY` |
 | Bypassable lock | yes | yes | **yes** | `BYPASSABLE_LOCK` |
+
+<img width="2465" height="1082" alt="image" src="https://github.com/user-attachments/assets/1626f33a-e0ac-4fd0-9d38-d297a7ed883e" />
+
 
 Full explanation: [`docs/defect-detection.md`](docs/defect-detection.md).
 
