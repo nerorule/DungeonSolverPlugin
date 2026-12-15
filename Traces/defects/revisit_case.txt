@@ -1,0 +1,27 @@
+map     = revisit_case
+seed    = 0
+hash    = b2e595d657eb15cf
+verdict = VALID
+
+Rooms (4):
+  R0 at (0,0)  START
+  R1 at (1,0)
+  R2 at (2,0)  holds Key 0
+  R3 at (0,1)  EXIT
+Doors (3):
+  R0 - R1
+  R1 - R2
+  R1 - R3  LOCK 0
+
+Exit reachable: YES   States explored: 6
+Problems: none
+
+Solution trace:
+  1. Start in R0
+  2. Move R0 -> R1
+  3. Move R1 -> R2
+  4. Pick up Key 0 in R2
+  5. Move R2 -> R1
+  6. Open Lock 0 (door R1-R3) with Key 0
+  7. Move R1 -> R3
+  8. Reach EXIT R3

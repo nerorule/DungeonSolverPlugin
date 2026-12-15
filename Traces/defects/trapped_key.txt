@@ -1,0 +1,30 @@
+map     = trapped_key
+seed    = 0
+hash    = a94896bed4ea481a
+verdict = INVALID
+
+Rooms (5):
+  R0 at (0,0)  START
+  R1 at (1,0)
+  R2 at (2,0)  holds Key 0
+  R3 at (0,1)  EXIT
+  R4 at (1,1)
+Doors (4):
+  R0 - R1
+  R0 - R4
+  R1 - R2  LOCK 0
+  R2 - R3
+
+Exit reachable: NO   States explored: 3
+Problems (2):
+  [EXIT_UNREACHABLE] EXIT R3 cannot be reached from START R0 with any sequence of keys.  (check: Baseline solve)
+  [TRAPPED_KEY] Key 0 (in R2) is trapped behind its own Lock 0 (door R1-R2): unreachable normally, but reachable once Lock 0 is treated as open.  (check: Key reachability + Circularity)
+
+Solution trace: none (exit is unreachable)
+
+Evidence for TRAPPED_KEY (Lock 0):
+  1. Start in R0
+  2. Move R0 -> R1
+  3. [check] Lock 0 forced OPEN (door R1-R2), no key used
+  4. Move R1 -> R2
+  5. Pick up Key 0 in R2

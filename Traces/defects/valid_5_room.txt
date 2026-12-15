@@ -1,0 +1,28 @@
+map     = valid_5_room
+seed    = 0
+hash    = d7920ee29ed0db9a
+verdict = VALID
+
+Rooms (5):
+  R0 at (0,0)  START
+  R1 at (1,0)  holds Key 0
+  R2 at (2,0)
+  R3 at (0,1)  EXIT
+  R4 at (1,1)
+Doors (4):
+  R0 - R1
+  R0 - R4
+  R1 - R2  LOCK 0
+  R2 - R3
+
+Exit reachable: YES   States explored: 7
+Problems: none
+
+Solution trace:
+  1. Start in R0
+  2. Move R0 -> R1
+  3. Pick up Key 0 in R1
+  4. Open Lock 0 (door R1-R2) with Key 0
+  5. Move R1 -> R2
+  6. Move R2 -> R3
+  7. Reach EXIT R3

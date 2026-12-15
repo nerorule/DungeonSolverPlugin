@@ -1,0 +1,33 @@
+map     = bypassable_lock
+seed    = 0
+hash    = 540d21d509ceeae8
+verdict = INVALID
+
+Rooms (5):
+  R0 at (0,0)  START
+  R1 at (1,0)  holds Key 0
+  R2 at (2,0)
+  R3 at (0,1)  EXIT
+  R4 at (1,1)
+Doors (5):
+  R0 - R1
+  R0 - R4
+  R1 - R2  LOCK 0
+  R2 - R3
+  R3 - R4
+
+Exit reachable: YES   States explored: 9
+Problems (1):
+  [BYPASSABLE_LOCK] Lock 0 (door R1-R2) is bypassable: with it blocked the exit is still reachable via R0 -> R4 -> R3.  (check: Ablation (lock blocked))
+
+Solution trace:
+  1. Start in R0
+  2. Move R0 -> R4
+  3. Move R4 -> R3
+  4. Reach EXIT R3
+
+Evidence for BYPASSABLE_LOCK (Lock 0):
+  1. Start in R0
+  2. Move R0 -> R4
+  3. Move R4 -> R3
+  4. Reach EXIT R3

@@ -1,0 +1,49 @@
+map     = seed_1234
+seed    = 1234
+hash    = 21bee81e47e877d3
+verdict = VALID
+
+Rooms (12):
+  R0 at (1,0)
+  R1 at (0,3)  EXIT
+  R2 at (0,0)
+  R3 at (2,0)  holds Key 2
+  R4 at (2,2)
+  R5 at (4,1)
+  R6 at (0,2)
+  R7 at (3,1)  holds Key 0
+  R8 at (3,2)
+  R9 at (4,0)
+  R10 at (3,0)
+  R11 at (4,3)  START  holds Key 1
+Doors (11):
+  R0 - R1
+  R0 - R2
+  R0 - R3  LOCK 2
+  R3 - R4
+  R3 - R5  LOCK 0
+  R1 - R6
+  R5 - R7
+  R4 - R8
+  R5 - R9
+  R3 - R10
+  R5 - R11  LOCK 1
+
+Exit reachable: YES   States explored: 19
+Problems: none
+
+Solution trace:
+  1. Start in R11
+  2. Pick up Key 1 in R11
+  3. Open Lock 1 (door R5-R11) with Key 1
+  4. Move R11 -> R5
+  5. Move R5 -> R7
+  6. Pick up Key 0 in R7
+  7. Move R7 -> R5
+  8. Open Lock 0 (door R3-R5) with Key 0
+  9. Move R5 -> R3
+  10. Pick up Key 2 in R3
+  11. Open Lock 2 (door R0-R3) with Key 2
+  12. Move R3 -> R0
+  13. Move R0 -> R1
+  14. Reach EXIT R1
